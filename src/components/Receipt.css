@@ -1,0 +1,232 @@
+/* Centered receipt paper */
+.receipt {
+  box-sizing: border-box;
+  width: min(100% - 32px, 520px);
+  margin: 36px auto;
+  padding: 34px 36px;
+  background: #fffdf7;
+  color: #252525;
+  border: 1px solid #e5dfd3;
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  font-family: "Courier New", Courier, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Receipt header */
+.receipt-heading {
+  text-align: center;
+  padding-bottom: 22px;
+  margin-bottom: 20px;
+  border-bottom: 2px dashed #bdb5a8;
+}
+
+.receipt-logo {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 34px;
+}
+
+.receipt-heading h2 {
+  margin: 0;
+  color: #142b4b;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.receipt-thank-you {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+/* Receipt information */
+.receipt-meta {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.receipt-meta p {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+}
+
+.receipt-meta p span {
+  flex-shrink: 0;
+  color: #666;
+}
+
+.receipt-meta p strong {
+  text-align: right;
+  font-weight: 700;
+}
+
+/* Purchased items */
+.receipt-items {
+  padding: 16px 0;
+  border-top: 1px dashed #bdb5a8;
+  border-bottom: 1px dashed #bdb5a8;
+}
+
+.receipt-items-header,
+.receipt-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.receipt-items-header {
+  margin-bottom: 10px;
+  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.receipt-item {
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.receipt-item-name {
+  min-width: 0;
+}
+
+.receipt-item-price {
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Total */
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid #252525;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.receipt-total strong {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Receipt footer */
+.receipt-note {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px dashed #bdb5a8;
+  color: #666;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Action buttons */
+.receipt-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.receipt-actions button {
+  min-width: 140px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.receipt-actions button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .receipt {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+    padding: 26px 20px;
+  }
+
+  .receipt-heading h2 {
+    font-size: 22px;
+  }
+
+  .receipt-total {
+    font-size: 18px;
+  }
+
+  .receipt-actions {
+    flex-direction: column;
+  }
+
+  .receipt-actions button {
+    width: 100%;
+  }
+}
+
+/* Print just the receipt */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible !important;
+  }
+
+  #receipt {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    color: #000;
+  }
+
+  #receipt .receipt-actions {
+    display: none !important;
+  }
+}
